@@ -112,19 +112,40 @@
   function Store(SQL, bytes) {
     this.db = new SQL.Database(bytes);
     this._collections = null; this._byId = null; this._dialects = null;
+    // Two alphabets: tables end in _kurdish / _latin. Older dictionaries have plain names = one set.
+    this.twoSets = this.db.exec("SELECT 1 FROM sqlite_master WHERE name = 'meta_latin'").length > 0;
+    this.alphabet = 'kurdish';
+    this.sfx = this.twoSets ? '_kurdish' : '';
   }
   /** True if table has the column (e.g. source_paragraph exists only after a Stage 2 rebuild). */
   Store.prototype.hasColumn = function (table, col) {
     this._cols = this._cols || {};
-    if (!this._cols[table]) this._cols[table] = this.rows('PRAGMA table_info(' + table + ')').map(function (r) { return r[1]; });
+    if (!this._cols[table]) this._cols[table] = this.rows('PRAGMA table_info(' + table + this.sfx + ')').map(function (r) { return r[1]; });
     return this._cols[table].indexOf(col) >= 0;
   };
   Store.prototype.srcParaSql = function () {
     return this.hasColumn('collection_entries', 'source_paragraph') ? 'e.source_paragraph' : 'NULL';
   };
 
+  /** Switches to the other alphabet set; every cached list belongs to the old set and is dropped. */
+  Store.prototype.setAlphabet = function (a) {
+    if (!this.twoSets) return;
+    this.alphabet = a === 'latin' ? 'latin' : 'kurdish';
+    this.sfx = '_' + this.alphabet;
+    this._collections = null; this._byId = null; this._dialects = null; this._cols = null;
+  };
+
+  var TABLES = /\b(FROM|JOIN)\s+(proverbs_fts|collection_entries|reference_targets|dialect_stats|dialects|collections|proverbs|meta)\b/g;
+  /** The active set's table names: "FROM proverbs" → "FROM proverbs_latin" (column names stay as they are). */
+  Store.prototype.sql = function (sql) {
+    if (!this.sfx) return sql;
+    var sfx = this.sfx;
+    return sql.replace(TABLES, function (m, kw, t) { return kw + ' ' + t + sfx; })
+              .replace(/\bproverbs_fts\s+MATCH\b/g, 'proverbs_fts' + sfx + ' MATCH');
+  };
+
   Store.prototype.rows = function (sql, params) {
-    var st = this.db.prepare(sql), out = [];
+    var st = this.db.prepare(this.sql(sql)), out = [];
     try { if (params) st.bind(params); while (st.step()) out.push(st.get()); } finally { st.free(); }
     return out;
   };
@@ -142,7 +163,8 @@
     this._collections = this.rows(
       'SELECT c.id, c.representative_proverb_id, c.start_char, c.total_entries, c.total_proverbs, ' +
       'c.total_synonyms, c.total_references, c.dialect_mask, p.text, p.dialect_id ' +
-      'FROM collections c LEFT JOIN proverbs p ON p.id = c.representative_proverb_id ORDER BY c.id')
+      'FROM collections c LEFT JOIN proverbs p ON p.id = c.representative_proverb_id ORDER BY ' +
+      (this.hasColumn('collections', 'sort_rank') ? 'c.sort_rank' : 'c.id'))
       .map(function (r) {
         var c = {id: r[0], repId: r[1], letter: r[2] || (r[8] ? Array.from(r[8])[0] : '?'), entries: r[3],
                  proverbs: r[4], synonyms: r[5], references: r[6], mask: r[7] || 0, text: r[8] || '', dialect: r[9]};
@@ -179,6 +201,32 @@
       if (t.length) out.push({entryId: id, collectionId: t[0][0], text: t[0][1]});
     });
     return out;
+  };
+
+  /**
+   * The same collection in the other alphabet, found through the lines that are identical in both
+   * editions — the translations. Returns the collection id there, or 0 (= no match: show nothing).
+   */
+  Store.prototype.matchCollection = function (cid, fromAl, toAl) {
+    if (!this.twoSets || fromAl === toAl) return cid;
+    var F = '_' + fromAl, To = '_' + toAl, db = this.db;
+    function q(sql, params) {
+      var st = db.prepare(sql), out = [];
+      try { if (params) st.bind(params); while (st.step()) out.push(st.get()); } finally { st.free(); }
+      return out;
+    }
+    var texts = q('SELECT DISTINCT p.search FROM collection_entries' + F + ' e JOIN proverbs' + F + ' p ON p.id = e.proverb_id ' +
+                  'WHERE e.collection_id = ? AND p.is_translation = 1 AND p.search <> \'\'', [cid]).map(function (r) { return r[0]; });
+    if (!texts.length) return 0;
+    var marks = texts.map(function () { return '?'; }).join(',');
+    var present = q('SELECT COUNT(DISTINCT search) FROM proverbs' + To + ' WHERE is_translation = 1 AND search IN (' + marks + ')', texts)[0][0];
+    if (!present) return 0;
+    var top = q('SELECT e.collection_id, COUNT(DISTINCT p.search) AS n FROM collection_entries' + To + ' e JOIN proverbs' + To +
+                ' p ON p.id = e.proverb_id WHERE p.is_translation = 1 AND p.search IN (' + marks + ') ' +
+                'GROUP BY e.collection_id ORDER BY n DESC, e.collection_id LIMIT 2', texts);
+    if (!top.length) return 0;
+    var best = top[0][1], second = top.length > 1 ? top[1][1] : 0;
+    return (best >= 0.6 * present && best > second) ? top[0][0] : 0;
   };
 
   /** The entry of proverb pid inside collection cid (main entry first), or its first entry anywhere. */
@@ -268,11 +316,18 @@
 
   var LIMIT = 300;
   /** Word search → inside-word search → similar spellings. Returns {hits, mode, query}. */
-  Store.prototype.search = function (raw, dialectId) {
+  /** exact = only the WHOLE word, or the whole phrase in this order ("kurd" finds "kurd", not "kurdî"). */
+  Store.prototype.search = function (raw, dialectId, exact) {
     var q = normalize(raw), res = {hits: [], mode: 'none', query: q};
     if (!q) return res;
     var ds = dialectId > 0 ? ' AND p.dialect_id = ' + (dialectId | 0) : '';
     var seen = {}, self = this;
+    if (exact) {     // FTS phrase query: no prefixes, no "contains", no similar spellings (q has only letters/digits/spaces)
+      this.rows('SELECT ' + HIT_COLS + 'FROM proverbs_fts f JOIN proverbs p ON p.id = f.docid WHERE proverbs_fts MATCH ?' +
+        ds + ' ORDER BY length(p.search) LIMIT ' + LIMIT, ['"' + q + '"']).forEach(function (r) { res.hits.push(hit(r)); });
+      if (res.hits.length) res.mode = 'match';
+      return res;
+    }
     function add(rows) { rows.forEach(function (r) { if (res.hits.length < LIMIT && !seen[r[0]]) { seen[r[0]] = 1; res.hits.push(hit(r)); } }); }
     if (Array.from(q).length === 1) {
       add(this.rows('SELECT ' + HIT_COLS + 'FROM proverbs p WHERE p.search LIKE ?' + ds + ' LIMIT ' + LIMIT, [q + '%']));
@@ -294,7 +349,7 @@
 
   Store.prototype.similar = function (q, dialectId) {
     var qg = grams(' ' + q + ' '), need = Math.max(2, Math.ceil(qg.size * 0.5)), best = [];
-    var st = this.db.prepare('SELECT id, search FROM proverbs p' + (dialectId > 0 ? ' WHERE p.dialect_id = ' + (dialectId | 0) : ''));
+    var st = this.db.prepare(this.sql('SELECT id, search FROM proverbs p' + (dialectId > 0 ? ' WHERE p.dialect_id = ' + (dialectId | 0) : '')));
     try {
       while (st.step()) {
         var r = st.get(), t = ' ' + (r[1] || '') + ' ', m = 0, got = new Set();

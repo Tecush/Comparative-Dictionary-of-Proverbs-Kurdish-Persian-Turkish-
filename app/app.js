@@ -12,7 +12,7 @@
 
   // ───────────────────────── configuration ─────────────────────────
   var CFG = {
-    version: '2.2.0',
+    version: '3.0.0',
     registrationUrl: 'https://script.google.com/macros/s/AKfycbySFYsh1_b5FrBat_nINGnxV1DnKrJAsCsuUzBzCuFAZHHxNZcR4ZBqBEMn0Nk2RKE-/exec',
     website: 'https://tecush.github.io/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/',
     androidApk: 'https://tecush.github.io/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/download',
@@ -68,6 +68,34 @@
            cat_duplicate: 'Tekrar', cat_missing: 'Eksik bir şey var', cat_meaning: 'Anlam', cat_other: 'Diğer',
            daily_hide_today: 'Bugünlük gizle', daily_hide_always: 'Artık gösterme', daily_off_hint: 'Ayarlar\'dan tekrar açabilirsiniz.'}
     };
+    var A = {   // two alphabets
+      en:  {alphabet_kurdish: 'Kurdish alphabet', alphabet_latin: 'Latin alphabet', alphabet_switch: 'Switch alphabet',
+            alphabet_setting: 'Proverb alphabet', alphabet_no_match: 'The same collection could not be found in the other alphabet.',
+            alphabet_need_dict: 'The Latin alphabet needs the new dictionary with both alphabets (%1$s). Install it now?',
+            settings_text_size_kurdish: 'Text size — Kurdish alphabet', settings_text_size_latin: 'Text size — Latin alphabet',
+            search_exact: 'Exact', search_exact_long: 'Search for the exact word or phrase only', undo: 'Undo', alphabet_install: 'Install', alphabet_not_available: 'The dictionary with both alphabets is not available yet. Please try again later.'},
+      ckb: {alphabet_kurdish: 'ئەلفوبێی کوردی', alphabet_latin: 'ئەلفوبێی لاتینی', alphabet_switch: 'گۆڕینی ئەلفوبێ',
+            alphabet_setting: 'ئەلفوبێی پەندەکان', alphabet_no_match: 'هەمان کۆمەڵە لە ئەلفوبێکەی تردا نەدۆزرایەوە.',
+            alphabet_need_dict: 'ئەلفوبێی لاتینی پێویستی بە فەرهەنگە نوێیەکەیە کە هەردوو ئەلفوبێکەی تێدایە (%1$s). ئێستا دایدەمەزرێنیت؟',
+            settings_text_size_kurdish: 'قەبارەی نووسین — ئەلفوبێی کوردی', settings_text_size_latin: 'قەبارەی نووسین — ئەلفوبێی لاتینی',
+            search_exact: 'تەواو', search_exact_long: 'تەنها بۆ وشە یان دەستەواژەی تەواو بگەڕێ', undo: 'گەڕاندنەوە', alphabet_install: 'دامەزراندن', alphabet_not_available: 'فەرهەنگی هەردوو ئەلفوبێکە هێشتا بەردەست نییە. تکایە دواتر هەوڵ بدەرەوە.'},
+      kmr: {alphabet_kurdish: 'Alfabeya kurdî', alphabet_latin: 'Alfabeya latînî', alphabet_switch: 'Alfabeyê biguhêre',
+            alphabet_setting: 'Alfabeya pendan', alphabet_no_match: 'Heman kom di alfabeya din de nehat dîtin.',
+            alphabet_need_dict: 'Ji bo alfabeya latînî ferhenga nû ya bi her du alfabeyan pêwîst e (%1$s). Niha saz bikî?',
+            settings_text_size_kurdish: 'Mezinahiya nivîsê — alfabeya kurdî', settings_text_size_latin: 'Mezinahiya nivîsê — alfabeya latînî',
+            search_exact: 'Tam', search_exact_long: 'Tenê li peyv an hevoka tam bigere', undo: 'Paşve vegerîne', alphabet_install: 'Saz bike', alphabet_not_available: 'Ferhenga bi her du alfabeyan hîn ne amade ye. Ji kerema xwe paşê dîsa biceribîne.'},
+      fa:  {alphabet_kurdish: 'الفبای کردی', alphabet_latin: 'الفبای لاتین', alphabet_switch: 'تغییر الفبا',
+            alphabet_setting: 'الفبای ضرب‌المثل‌ها', alphabet_no_match: 'همین مجموعه در الفبای دیگر پیدا نشد.',
+            alphabet_need_dict: 'الفبای لاتین به فرهنگ جدید با هر دو الفبا نیاز دارد (%1$s). اکنون نصب شود؟',
+            settings_text_size_kurdish: 'اندازهٔ متن — الفبای کردی', settings_text_size_latin: 'اندازهٔ متن — الفبای لاتین',
+            search_exact: 'دقیق', search_exact_long: 'فقط واژه یا عبارت دقیق را جست‌وجو کن', undo: 'بازگردانی', alphabet_install: 'نصب', alphabet_not_available: 'فرهنگ با هر دو الفبا هنوز در دسترس نیست. لطفاً بعداً دوباره امتحان کنید.'},
+      tr:  {alphabet_kurdish: 'Kürt alfabesi', alphabet_latin: 'Latin alfabesi', alphabet_switch: 'Alfabeyi değiştir',
+            alphabet_setting: 'Atasözü alfabesi', alphabet_no_match: 'Aynı koleksiyon diğer alfabede bulunamadı.',
+            alphabet_need_dict: 'Latin alfabesi için iki alfabeli yeni sözlük gerekli (%1$s). Şimdi yüklensin mi?',
+            settings_text_size_kurdish: 'Yazı boyutu — Kürt alfabesi', settings_text_size_latin: 'Yazı boyutu — Latin alfabesi',
+            search_exact: 'Tam', search_exact_long: 'Yalnızca tam kelime veya ifadeyi ara', undo: 'Geri al', alphabet_install: 'Yükle', alphabet_not_available: 'İki alfabeli sözlük henüz hazır değil. Lütfen daha sonra tekrar deneyin.'}
+    };
+    for (var a in A) for (var ak in A[a]) X[a][ak] = A[a][ak];
     for (var l in X) { if (!KP_I18N[l]) KP_I18N[l] = {}; for (var k in X[l]) KP_I18N[l][k] = X[l][k]; }
   })();
 
@@ -103,17 +131,18 @@
     return 'en';
   }
   var P = {
-    lang: ls('lang', null) || defaultLang(),
-    theme: ls('theme', 0), scale: ls('scale', 1), showDialect: ls('showDialect', true),
-    colorDialect: ls('colorDialect', false), daily: ls('daily', true), sort: ls('sort', 0), dialect: ls('dialect', 0)
+    lang: ls('lang', null) || defaultLang(), alphabet: ls('alphabet', 'latin'), exact: ls('exact', false),   // Latin first; the user's choice is remembered
+    theme: ls('theme', 0), scale: ls('scale', 1), latScale: ls('latScale', 1), showDialect: ls('showDialect', true),
+    colorDialect: ls('colorDialect', true), daily: ls('daily', true), sort: ls('sort', 0), dialect: ls('dialect', 0)
   };
   function setPref(k, v) { P[k] = v; lsSet(k, v); }
-  function favs() { return ls('favorites', []); }
+  function favKey() { return store && store.twoSets && store.alphabet === 'latin' ? 'favorites_latin' : 'favorites'; }
+  function favs() { return ls(favKey(), []); }
   function isFav(id) { return favs().indexOf(id) >= 0; }
   function toggleFav(id) {
     var f = favs(), i = f.indexOf(id);
     if (i >= 0) f.splice(i, 1); else f.unshift(id);
-    lsSet('favorites', f); return i < 0;
+    lsSet(favKey(), f); return i < 0;
   }
 
   // ───────────────────────── texts ─────────────────────────
@@ -139,6 +168,7 @@
     document.documentElement.dir = rtl() ? 'rtl' : 'ltr';
     document.documentElement.dataset.theme = P.theme === 1 ? 'light' : P.theme === 2 ? 'dark' : 'auto';
     document.documentElement.style.setProperty('--scale', P.scale);
+    document.documentElement.style.setProperty('--lscale', P.latScale);   // Latin text has its own size
     document.title = T('app_name');
   }
 
@@ -188,7 +218,13 @@
     var acts = (opts.actions || []).map(function (a) {
       return '<button class="tb" data-act="' + a[0] + '" aria-label="' + esc(T(a[2])) + '">' + ICON[a[1]] + '</button>';
     }).join('');
-    return '<header class="titlebar">' + nav + '<h1>' + esc(title) + '</h1><div class="acts">' + acts + '</div></header>';
+    var abc = opts.alphabet && store
+      ? '<div class="abc" role="group" aria-label="' + esc(T('alphabet_switch')) + '">' +
+        '<button data-abc="latin" class="lat' + (store.alphabet === 'latin' ? ' on' : '') + '" lang="ku-Latn" aria-label="' + esc(T('alphabet_latin')) + '">Av</button>' +
+        '<button data-abc="kurdish" class="' + (store.alphabet === 'kurdish' ? 'on' : '') + '" lang="ckb" aria-label="' + esc(T('alphabet_kurdish')) + '">ئاو</button></div>'
+      : '';
+    return '<header class="titlebar">' + nav + '<h1' + (opts.dir ? ' dir="' + opts.dir + '"' : '') + (opts.dir === 'ltr' ? ' class="lat"' : '') + '>' +
+      esc(title) + '</h1>' + abc + '<div class="acts">' + acts + '</div></header>';
   }
 
   var toastTimer;
@@ -201,7 +237,7 @@
   function sheet(title, items) {           // items: [[label, fn], ...]
     var ov = document.createElement('div');
     ov.className = 'sheet-ov';
-    ov.innerHTML = '<div class="sheet"><div class="sheet-title" dir="rtl">' + esc(title) + '</div>' +
+    ov.innerHTML = '<div class="sheet"><div class="sheet-title' + (isLatinLine(title, 0) ? ' lat" dir="ltr' : '" dir="rtl') + '">' + esc(title) + '</div>' +
       items.map(function (it, i) { return '<button data-i="' + i + '">' + esc(it[0]) + '</button>'; }).join('') +
       '<button class="cancel">' + esc(T('cancel')) + '</button></div>';
     document.body.appendChild(ov);
@@ -322,13 +358,75 @@
   function render() {
     if (route.name === 'main' && $('#list')) mainScroll = $('#list').scrollTop;
     route = parseRoute();
+    routeAlphabetHandled();
     closeDrawer();
     ({main: renderMain, c: renderCollection, p: renderProverb, fav: renderFavorites,
       stats: renderStats, settings: renderSettings, about: renderAbout})[route.name]();
   }
 
   // global clicks for title bar buttons
+  /**
+   * Switches the proverb alphabet. Everything on screen came from the other set, so it is all rebuilt;
+   * an open collection is replaced by the same collection in the new set (or none, with a message).
+   */
+  function switchAlphabet(a) {
+    if (!store || a === store.alphabet) return;
+    if (!store.twoSets) { if (a === 'latin') offerTwoAlphabets(); return; }
+    var from = store.alphabet;
+    setPref('alphabet', a);
+    store.setAlphabet(a);
+    buildDialectNames();
+    dialectCache = {};
+    mainScroll = 0;
+    if (route.name === 'c') {
+      var m = store.matchCollection(route.id, from, a);
+      if (!m) toast(T('alphabet_no_match'));
+      history.replaceState({kpA: a}, '', m ? '#/c/' + m : '#/');
+    } else if (route.name === 'p') {
+      history.replaceState({kpA: a}, '', '#/');
+    }
+    render();
+  }
+
+  /** The installed dictionary has only the Kurdish alphabet: offer the dictionary with both alphabets. */
+  function offerTwoAlphabets() {
+    fetchDbInfo().then(function (info) {
+      if (!(info.parts || /mobile2/.test(info.file || ''))) return alertBox(T('alphabet_not_available'));
+      alertBox(T('alphabet_need_dict', mb(info.size || 0)), [[T('alphabet_install'), function () {
+        app.innerHTML = '<div class="splash"><img src="icons/icon-192.png" alt=""><p>' + esc(T('update_downloading')) +
+          '</p><div class="bar" style="width:70%"><div id="ibar"></div></div><p class="sub" id="iprog"></p></div>';
+        downloadDb(info, function (d, t) {
+          var b = $('#ibar'); if (b) b.style.width = (t ? Math.round(d * 100 / t) : 50) + '%';
+          var pr = $('#iprog'); if (pr) pr.textContent = T('setup_progress', mb(d), mb(t));
+        }).then(function (bytes) {
+          setPref('alphabet', 'latin');
+          return openStore(bytes);
+        }).then(function () {
+          history.replaceState({kpA: store.alphabet}, '', '#/');
+          render(); toast(T('update_db_done'));
+        }, function () { render(); alertBox(T('network_error')); });
+      }], [T('cancel'), null]]);
+    }, function () { alertBox(T('network_error')); });
+  }
+
+  /** Pages remembered in the browser history from the other alphabet: map them, never reuse their numbers. */
+  function routeAlphabetHandled() {
+    if (!store || !store.twoSets) return false;
+    var was = history.state && history.state.kpA;
+    if (was && was !== store.alphabet && (route.name === 'c' || route.name === 'p')) {
+      var m = route.name === 'c' ? store.matchCollection(route.id, was, store.alphabet) : 0;
+      if (route.name === 'c' && !m) toast(T('alphabet_no_match'));
+      history.replaceState({kpA: store.alphabet}, '', m ? '#/c/' + m : '#/');
+      route = parseRoute();
+      return false;
+    }
+    if (!was || was !== store.alphabet) history.replaceState({kpA: store.alphabet}, '');
+    return false;
+  }
+
   document.addEventListener('click', function (e) {
+    var ab = e.target.closest('[data-abc]');
+    if (ab) { switchAlphabet(ab.dataset.abc); return; }
     var b = e.target.closest('[data-act]');
     if (!b) return;
     var a = b.dataset.act;
@@ -410,7 +508,7 @@
   }
 
   function screenRegister(done) {
-    var step = 1, resendAt = 0, timer, tgToken = null, tgAt = 0, tgTimer = null, tgBusy = false;
+    var step = TG_ON ? 3 : 1, resendAt = 0, timer, tgToken = null, tgAt = 0, tgTimer = null, tgBusy = false;   // Telegram first
     function describe(e) {
       if (!e.server) return T('network_error');
       return {bad_code: T('register_invalid_code'), expired: T('register_invalid_code'), invalid_email: T('register_invalid_email'),
@@ -531,24 +629,34 @@
   }
 
   function fetchDbInfo() {
-    return fetch(CFG.dbInfo + '?t=' + Math.floor(Date.now() / 60000), {cache: 'no-store'})
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    // A two-alphabet dictionary is published as data/db2.json (+ its own file); older code only knows db.json.
+    function get(u) {
+      return fetch(u + '?t=' + Math.floor(Date.now() / 60000), {cache: 'no-store'})
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    }
+    return get('data/db2.json').catch(function () { return get(CFG.dbInfo); });
   }
 
   /** Downloads data/<file>, checks it, stores it. Progress callback gets (done, total). */
   function downloadDb(info, onProgress) {
-    return fetch('data/' + info.file + '?v=' + encodeURIComponent(info.version), {cache: 'no-store'}).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      var total = info.size || +r.headers.get('Content-Length') || 0, done = 0, parts = [];
-      var reader = r.body.getReader();
-      function pump() {
-        return reader.read().then(function (x) {
-          if (x.done) return;
-          parts.push(x.value); done += x.value.length; onProgress(done, total); return pump();
-        });
-      }
-      return pump().then(function () { return new Blob(parts).arrayBuffer(); });
-    }).then(function (buf) {
+    var files = info.parts && info.parts.length ? info.parts : [info.file];
+    var total = info.size || 0, done = 0, chunks = [];
+    function one(i) {
+      if (i >= files.length) return Promise.resolve();
+      return fetch('data/' + files[i] + '?v=' + encodeURIComponent(info.version), {cache: 'no-store'}).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        if (!total) total = +r.headers.get('Content-Length') || 0;
+        var reader = r.body.getReader();
+        function pump() {
+          return reader.read().then(function (x) {
+            if (x.done) return;
+            chunks.push(x.value); done += x.value.length; onProgress(done, total); return pump();
+          });
+        }
+        return pump();
+      }).then(function () { return one(i + 1); });
+    }
+    return one(0).then(function () { return new Blob(chunks).arrayBuffer(); }).then(function (buf) {
       return crypto.subtle.digest('SHA-256', buf).then(function (h) {
         var hex = Array.from(new Uint8Array(h)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
         if (info.sha256 && hex !== info.sha256) throw new Error('checksum');
@@ -596,6 +704,7 @@
   function openStore(bytes) {
     return sql().then(function (SQL) {
       store = new KPCore.Store(SQL, bytes);
+      if (store.twoSets) store.setAlphabet(P.alphabet);
       dialectCache = {};
       store.collections();
       buildDialectNames();
@@ -675,10 +784,29 @@
     if (c.references) s += '  ·  ' + T('count_references', num(c.references));
     return s;
   }
+  // Each line takes its direction and font from its own script, not from the mode:
+  // dialects 7–9 (Leki/Lori, Persian, Turkish) stay right-to-left; 1–6 follow the alphabet; and a line with
+  // more Latin than Kurdish-alphabet letters is always left-to-right (and the reverse).
+  var RE_LAT = /[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]/g, RE_KU = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/g;
+  function isLatinLine(text, did) {
+    var t = String(text || ''), lat = (t.match(RE_LAT) || []).length, ku = (t.match(RE_KU) || []).length;
+    if (lat > ku) return true;
+    if (ku > lat) return false;
+    return !(did >= 7 && did <= 9) && !!store && store.alphabet === 'latin';
+  }
+  /** class + dir for a proverb line: ptA(text, dialect, 'big') → class="pt big lat" dir="ltr" */
+  function ptA(text, did, extra) {
+    var lat = isLatinLine(text, did);
+    return 'class="pt' + (extra ? ' ' + extra : '') + (lat ? ' lat' : '') + '" dir="' + (lat ? 'ltr' : 'rtl') + '"';
+  }
+  /** dir for short texts such as collection titles and dialect names */
+  function dirA(text, did) { return isLatinLine(text, did) ? 'ltr' : 'rtl'; }
+  function whereA(cid) { var c = store.collection(cid); return c ? (isLatinLine(c.text, c.dialect) ? 'ltr" class="where lat' : 'rtl" class="where') : 'auto" class="where'; }
+
   function rowHtml(c) {
     var n = P.showDialect && dname(c.dialect);
-    return '<div class="row" data-cid="' + c.id + '" data-l="' + esc(c.letter) + '"><div class="pt"' +
-      (P.colorDialect ? ' style="color:' + dColor(c.dialect) + '"' : '') + ' dir="rtl">' + esc(c.text) + '</div>' +
+    return '<div class="row" data-cid="' + c.id + '" data-l="' + esc(c.letter) + '"><div ' + ptA(c.text, c.dialect) +
+      (P.colorDialect ? ' style="color:' + dColor(c.dialect) + '"' : '') + '>' + esc(c.text) + '</div>' +
       '<div class="meta">' + (n ? '<b style="color:' + dColor(c.dialect) + '">' + esc(n) + '</b>' : '') + '<span>' + esc(counts(c)) + '</span></div></div>';
   }
 
@@ -687,9 +815,10 @@
       store.dialects().map(function (d) {
         return '<button class="chip' + (P.dialect === d.id ? ' on' : '') + '" data-dl="' + d.id + '" style="--c:' + dColor(d.id) + '">' + esc(dname(d.id)) + '</button>';
       }).join('');
-    app.innerHTML = titlebar(T('app_name'), {menu: true, actions: [['fav', 'star', 'favorites'], ['stats', 'stats', 'statistics']]}) +
+    app.innerHTML = titlebar(T('app_name'), {menu: true, alphabet: true, actions: [['fav', 'star', 'favorites'], ['stats', 'stats', 'statistics']]}) +
       installBanner() +
       '<div class="searchbox">' + ICON.search + '<input id="q" type="search" enterkeyhint="search" placeholder="' + esc(T('search_hint')) + '" value="' + esc(searchQuery) + '">' +
+      '<button id="qx" class="qx' + (P.exact ? ' on' : '') + '" aria-pressed="' + P.exact + '" title="' + esc(T('search_exact_long')) + '">' + esc(T('search_exact')) + '</button>' +
       '<button id="qc" aria-label="' + esc(T('clear')) + '"' + (searchQuery ? '' : ' hidden') + '>' + ICON.clear + '</button></div>' +
       '<div class="chips scroll" id="chips">' + chips + '</div>' +
       '<div class="listwrap"><div id="list" class="list"></div><div id="index" class="index" hidden></div><div id="bubble" class="bubble" hidden></div>' +
@@ -705,6 +834,11 @@
       clearTimeout(timer); timer = setTimeout(runSearch, 250);
     });
     q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { q.blur(); runSearch(); } });
+    $('#qx').onclick = function () {
+      setPref('exact', !P.exact);
+      this.classList.toggle('on', P.exact); this.setAttribute('aria-pressed', P.exact);
+      if (searchQuery.trim()) runSearch();
+    };
     $('#qc').onclick = function () { q.value = ''; searchQuery = ''; $('#qc').hidden = true; showCollections(); };
     $('#chips').addEventListener('click', function (e) {
       var b = e.target.closest('[data-dl]'); if (!b) return;
@@ -796,11 +930,11 @@
       if (it.t === 'h') return '<div class="lhead" data-l="' + esc(it.l) + '"><b>' + esc(it.l) + '</b><span>' + num(it.n) + '</span></div>';
       if (it.t === 'd') return '<div class="daily" data-cid="' + it.c.id + '"><div class="dt">' + ICON.today + '<b>' + esc(T('proverb_of_day')) +
         '</b><button data-share="' + it.c.id + '" aria-label="' + esc(T('share')) + '">' + ICON.share + '</button>' +
-        '<button data-dhide="1" aria-label="' + esc(T('daily_hide_always')) + '">' + ICON.clear + '</button></div><div class="pt big" dir="rtl">' +
+        '<button data-dhide="1" aria-label="' + esc(T('daily_hide_always')) + '">' + ICON.clear + '</button></div><div ' + ptA(it.c.text, it.c.dialect, 'big') + '>' +
         esc(it.c.text) + '</div><div class="meta"><span>' + esc(counts(it.c)) + '</span></div></div>';
       if (it.t === 'p') return '<div class="row" data-pid="' + it.c.proverbId + '" data-hcid="' + it.c.collectionId + '" data-l="' + esc(it.c.letter) +
-        '" data-text="' + esc(it.c.text) + '"><div class="pt" dir="rtl"' + (P.colorDialect ? ' style="color:' + dColor(it.c.dialect) + '"' : '') + '>' + esc(it.c.text) +
-        '</div>' + (it.c.title !== it.c.text ? '<div class="meta"><span dir="rtl" class="where">↲ ' + esc(it.c.title) + '</span></div>' : '') + '</div>';
+        '" data-text="' + esc(it.c.text) + '"><div ' + ptA(it.c.text, it.c.dialect) + (P.colorDialect ? ' style="color:' + dColor(it.c.dialect) + '"' : '') + '>' + esc(it.c.text) +
+        '</div>' + (it.c.title !== it.c.text ? '<div class="meta"><span dir="' + whereA(it.c.collectionId) + '">↲ ' + esc(it.c.title) + '</span></div>' : '') + '</div>';
       return rowHtml(it.c);
     });
     list.scrollTop = mainScroll;
@@ -843,7 +977,7 @@
     list.innerHTML = '<div class="spinner"></div>';
     setTimeout(function () {             // let the spinner appear before a slow "similar" search
       if (raw !== searchQuery.trim()) return;
-      var r = store.search(raw, P.dialect);
+      var r = store.search(raw, P.dialect, P.exact);
       if (raw !== searchQuery.trim()) return;
       if (observer) observer.disconnect();
       if (!r.hits.length) { list.innerHTML = ''; empty.hidden = false; empty.textContent = T('no_results', raw); return; }
@@ -856,10 +990,10 @@
 
   function hitHtml(h, raw) {
     var n = P.showDialect && dname(h.dialect), where = h.collectionId ? store.title(h.collectionId) : '';
-    return '<div class="row" data-pid="' + h.proverbId + '" data-hcid="' + h.collectionId + '" data-text="' + esc(h.text) + '"><div class="pt" dir="rtl"' +
+    return '<div class="row" data-pid="' + h.proverbId + '" data-hcid="' + h.collectionId + '" data-text="' + esc(h.text) + '"><div ' + ptA(h.text, h.dialect) +
       (P.colorDialect ? ' style="color:' + dColor(h.dialect) + '"' : '') + '>' + highlight(h.text, raw) + '</div><div class="meta">' +
       (n ? '<b style="color:' + dColor(h.dialect) + '">' + esc(n) + '</b>' : '') +
-      (where && where !== h.text ? '<span dir="rtl" class="where">↲ ' + esc(where) + '</span>' : '') + '</div></div>';
+      (where && where !== h.text ? '<span dir="' + whereA(h.collectionId) + '">↲ ' + esc(where) + '</span>' : '') + '</div></div>';
   }
 
   // ───────────────────────── collection ─────────────────────────
@@ -868,7 +1002,7 @@
     if (!c) return go('#/');
     var ents = store.entries(c.id), dset = [];
     ents.forEach(function (e) { var n = dname(e.dialect); if (n && dset.indexOf(n) < 0) dset.push(n); });
-    app.innerHTML = titlebar(c.text, {back: true, actions: [['cshare', 'share', 'share'], ['home', 'home', 'home']]}) +
+    app.innerHTML = titlebar(c.text, {back: true, dir: dirA(c.text, c.dialect), actions: [['cshare', 'share', 'share'], ['home', 'home', 'home']]}) +
       '<div class="summary">' + esc(T('collection_summary', num(ents.length))) + (dset.length ? '  ·  ' + esc(dset.join(rtl() ? '، ' : ', ')) : '') + '</div>' +
       '<div id="list" class="list entries">' + ents.map(entryHtml).join('') + '</div>';
     var list = $('#list');
@@ -902,7 +1036,7 @@
     if (e.ref) meta.push(esc(T('tap_to_follow')));
     if (e.trans) meta.push(esc(T('translation_lang', e.transLang || '?')));
     var style = P.colorDialect && !e.ref && e.header !== 1 ? ' style="color:' + dColor(e.dialect) + '"' : '';
-    return '<div class="' + cls + '" data-eid="' + e.entryId + '" data-i="' + i + '"><div class="pt" dir="rtl"' + style + '>' +
+    return '<div class="' + cls + '" data-eid="' + e.entryId + '" data-i="' + i + '"><div ' + ptA(e.text, e.dialect) + style + '>' +
       (e.ref ? '↖ ' : '') + esc(e.text) + '</div>' + (meta.length ? '<div class="meta">' + meta.join('<span class="dot">·</span>') + '</div>' : '') + '</div>';
   }
 
@@ -935,7 +1069,7 @@
     var roleKey = {main: 'role_main', synonym: 'role_synonym', reference: 'role_reference', referenced: 'role_referenced_from', header: 'role_header', subheader: 'role_subheader', entry: 'role_entry'};
     var fav = isFav(p.id);
     app.innerHTML = titlebar(T('details'), {back: true, actions: [['home', 'home', 'home']]}) +
-      '<main class="page"><div class="card"><div class="pt huge" dir="rtl">' + esc(p.text) + '</div>' +
+      '<main class="page"><div class="card"><div ' + ptA(p.text, p.dialect, 'huge') + '>' + esc(p.text) + '</div>' +
       (dname(p.dialect) ? '<p class="dlabel" style="color:' + dColor(p.dialect) + '">' + esc(T('dialect_label', dname(p.dialect))) + '</p>' : '') +
       (p.trans ? '<p class="sub">' + esc(T('translation_lang', p.transLang || '?')) + '</p>' : '') +
       '<div class="actions3"><button id="pc">' + ICON.copy + esc(T('copy')) + '</button><button id="ps">' + ICON.share + esc(T('share')) +
@@ -943,7 +1077,7 @@
       '<h3>' + esc(T('appears_in', num(Object.keys(cols).length))) + '</h3><p class="sub">' + esc(T('appears_stats', num(main), num(syn), num(ref))) + '</p>' +
       '<div class="apps">' + apps.map(function (a) {
         return '<div class="app-row" data-c="' + a.collectionId + '" data-e="' + a.entryId + '"><small>' + roleIcon[a.role] + esc(T(roleKey[a.role])) +
-          (a.detail ? ' (' + esc(a.detail) + ')' : '') + '</small><div class="pt" dir="rtl">' + esc(store.title(a.collectionId)) + '</div></div>';
+          (a.detail ? ' (' + esc(a.detail) + ')' : '') + '</small><div ' + (function () { var cc = store.collection(a.collectionId); return ptA(cc ? cc.text : '', cc ? cc.dialect : 0); })() + '>' + esc(store.title(a.collectionId)) + '</div></div>';
       }).join('') + '</div></main>';
     $('#pc').onclick = function () { copyText(p.text); };
     $('#ps').onclick = function () { shareProverb(p.text); };
@@ -955,11 +1089,38 @@
   function renderFavorites() {
     var hits = store.proverbsByIds(favs());
     app.innerHTML = titlebar(T('favorites'), {back: true, actions: [['home', 'home', 'home']]}) +
-      '<div id="list" class="list">' + (hits.length ? '<div class="rhead">' + esc(T('favorites_count', num(hits.length))) + '</div>' + hits.map(function (h) { return hitHtml(h, ''); }).join('')
-        : '<div class="empty">' + esc(T('favorites_empty')) + '</div>') + '</div>';
+      '<div class="listwrap"><div id="list" class="list">' + (hits.length ? '<div class="rhead">' + esc(T('favorites_count', num(hits.length))) + '</div>' + hits.map(function (h) {
+          // a filled star on each favourite: one tap removes it (with "Undo")
+          return hitHtml(h, '').replace(/<\/div>$/, '<button class="unfav" data-unfav="' + h.proverbId + '" aria-label="' + esc(T('favorite_remove')) + '">' + ICON.star + '</button></div>');
+        }).join('')
+        : '<div class="empty">' + esc(T('favorites_empty')) + '</div>') + '</div></div>';
     var list = $('#list');
-    list.addEventListener('click', function (e) { var h = e.target.closest('[data-pid]'); if (h) go('#/c/' + h.dataset.hcid + '/p' + h.dataset.pid); });
+    list.addEventListener('click', function (e) {
+      var u = e.target.closest('[data-unfav]');
+      if (u) {
+        e.stopPropagation();
+        var before = favs().slice();
+        toggleFav(+u.dataset.unfav);
+        renderFavorites();
+        undoBar(T('favorite_removed'), function () { lsSet(favKey(), before); renderFavorites(); });
+        return;
+      }
+      var h = e.target.closest('[data-pid]'); if (h) go('#/c/' + h.dataset.hcid + '/p' + h.dataset.pid);
+    });
     enableLongPress(list, function (t) { var h = t.closest('[data-pid]'); if (h) proverbActions(+h.dataset.pid, h.dataset.text, +h.dataset.hcid); });
+  }
+
+  /** A short message with an "Undo" button (a few seconds). */
+  var undoTimer;
+  function undoBar(msg, onUndo) {
+    var old = $('#undo'); if (old) old.remove();
+    var b = document.createElement('div');
+    b.id = 'undo';
+    b.innerHTML = '<span>' + esc(msg) + '</span><button>' + esc(T('undo')) + '</button>';
+    document.body.appendChild(b);
+    b.querySelector('button').onclick = function () { clearTimeout(undoTimer); b.remove(); onUndo(); };
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(function () { b.remove(); }, 5000);
   }
 
   function renderStats() {
@@ -979,6 +1140,7 @@
   function renderSettings() {
     var themes = [T('theme_system'), T('theme_light'), T('theme_dark')], scales = [0.85, 0.92, 1, 1.1, 1.2, 1.3, 1.4, 1.55, 1.7];
     var si = scales.indexOf(P.scale); if (si < 0) si = 2;
+    var li = scales.indexOf(P.latScale); if (li < 0) li = 2;
     var reg = ls('reg', null);
     function sw(id, on, key) { return '<label class="sw"><span>' + esc(T(key)) + '</span><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + '><i></i></label>'; }
     app.innerHTML = titlebar(T('settings'), {back: true}) +
@@ -987,8 +1149,13 @@
       LANGS.map(function (l) { return '<option value="' + l + '"' + (l === P.lang ? ' selected' : '') + '>' + esc(LANG_NAMES[l]) + '</option>'; }).join('') + '</select></label>' +
       '<label class="set"><span>' + esc(T('settings_theme')) + '</span><select id="sTheme">' +
       themes.map(function (t, i) { return '<option value="' + i + '"' + (i === P.theme ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></label>' +
-      '<div class="set col"><span>' + esc(T('settings_text_size')) + '</span><input type="range" id="sScale" min="0" max="8" value="' + si + '">' +
+      (store ? '<label class="set"><span>' + esc(T('alphabet_setting')) + '</span><select id="sAbc">' +
+        ['kurdish', 'latin'].map(function (x) { return '<option value="' + x + '"' + (x === store.alphabet ? ' selected' : '') + '>' + esc(T('alphabet_' + x)) + '</option>'; }).join('') +
+        '</select></label>' : '') +
+      '<div class="set col"><span>' + esc(T('settings_text_size_kurdish')) + '</span><input type="range" id="sScale" min="0" max="8" value="' + si + '">' +
       '<div class="pt" dir="rtl" id="preview">' + esc(T('text_size_preview')) + '</div></div>' +
+      '<div class="set col"><span>' + esc(T('settings_text_size_latin')) + '</span><input type="range" id="sLatScale" min="0" max="8" value="' + li + '">' +
+      '<div class="pt lat" dir="ltr">Destêk dengî niye.</div></div>' +
       sw('sDialect', P.showDialect, 'settings_show_dialect') + sw('sColor', P.colorDialect, 'settings_color_dialect') + sw('sDaily', P.daily, 'settings_daily') +
       '<h4>' + esc(T('settings_updates')) + '</h4><button class="set" id="sUpd"><span>' + esc(T('check_updates')) + '</span><small id="sVer"></small></button>' +
       '<h4>' + esc(T('settings_account')) + '</h4><div class="set col"><span>' + esc(reg ? reg.name + ' — ' + (String(reg.email).indexOf('tg:') === 0 ? 'Telegram' : reg.email) : T('account_unregistered')) + '</span></div>' +
@@ -996,7 +1163,13 @@
     idbGet('dbmeta').then(function (m) { $('#sVer') && ($('#sVer').textContent = T('versions_line', CFG.version, (m && m.version) || '—')); });
     $('#sLang').onchange = function () { setPref('lang', this.value); applyLook(); buildDialectNames(); renderSettings(); };
     $('#sTheme').onchange = function () { setPref('theme', +this.value); applyLook(); };
+    if ($('#sAbc')) $('#sAbc').onchange = function () {
+      var v = this.value;
+      if (!store.twoSets && v === 'latin') { this.value = 'kurdish'; offerTwoAlphabets(); return; }
+      switchAlphabet(v);
+    };
     $('#sScale').oninput = function () { setPref('scale', scales[+this.value]); applyLook(); };
+    $('#sLatScale').oninput = function () { setPref('latScale', scales[+this.value]); applyLook(); };
     $('#sDialect').onchange = function () { setPref('showDialect', this.checked); };
     $('#sColor').onchange = function () { setPref('colorDialect', this.checked); };
     $('#sDaily').onchange = function () { setPref('daily', this.checked); };
@@ -1041,16 +1214,16 @@
     ov.className = 'sheet-ov';
     ov.innerHTML = '<div class="sheet" style="padding:12px 16px calc(16px + env(safe-area-inset-bottom))">' +
       '<h3 style="margin:4px 0 8px">' + esc(T('fb_suggest')) + '</h3>' +
-      '<div class="card" style="padding:12px"><div class="pt" dir="rtl" style="font-weight:700">' + esc(text) + '</div>' +
+      '<div class="card" style="padding:12px"><div ' + ptA(text, p.dialect) + ' style="font-weight:700">' + esc(text) + '</div>' +
       '<div class="sub" style="margin-top:6px">' + esc(where) + '</div>' +
-      '<div class="sub" dir="rtl">↲ ' + esc(store.title(e.collectionId)) + '</div></div>' +
+      '<div class="sub" dir="auto">↲ ' + esc(store.title(e.collectionId)) + '</div></div>' +
       '<label class="field"><span>' + esc(T('fb_category')) + '</span><select id="fbCat" style="width:100%;height:46px;border:1px solid var(--divider);' +
       'border-radius:10px;background:var(--surface);padding:0 8px">' +
       FB_CATS.map(function (c) { return '<option value="' + c + '">' + esc(T('cat_' + c)) + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>' + esc(T('fb_comment')) + '</span><textarea id="fbText" rows="4" style="width:100%;border:1px solid var(--divider);' +
       'border-radius:10px;background:var(--surface);padding:10px;font:inherit;color:var(--text)"></textarea></label>' +
       (sibs.length ? '<label style="display:flex;gap:10px;align-items:flex-start;margin-top:12px"><input type="checkbox" id="fbAll" style="margin-top:4px">' +
-        '<span>' + esc(T('fb_all', num(sibs.length))) + '</span></label><div class="sub" dir="rtl" style="max-height:110px;overflow:auto;margin:6px 0 0 26px">' +
+        '<span>' + esc(T('fb_all', num(sibs.length))) + '</span></label><div class="sub" dir="auto" style="max-height:110px;overflow:auto;margin:6px 0 0 26px">' +
         sibs.slice(0, 12).map(function (s) { return '• ' + esc(store.title(s.collectionId)) + ' <span dir="ltr">(' + num(s.collectionId) + ' · ' + esc(fbRoleLabel(s)) + ')</span>'; }).join('<br>') +
         (sibs.length > 12 ? '<br>…' : '') + '</div>' : '') +
       '<p class="error" id="fbErr" hidden></p>' +

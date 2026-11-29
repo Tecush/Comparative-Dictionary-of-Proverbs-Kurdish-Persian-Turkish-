@@ -37,6 +37,7 @@ svg { width: 24px; height: 24px; fill: currentColor; flex-shrink: 0; }
 .center { text-align: center; }
 .sub { color: var(--text2); font-size: 13px; }
 .pt { font-size: calc(16px * var(--scale)); line-height: 1.55; text-align: right; overflow-wrap: anywhere; }
+.pt[dir="ltr"] { text-align: left; }
 .pt.big { font-size: calc(18px * var(--scale)); font-weight: 700; }
 .pt.huge { font-size: calc(21px * var(--scale)); font-weight: 700; }
 
@@ -197,3 +198,38 @@ svg.inl { width: 20px; height: 20px; vertical-align: -4px; color: #007AFF; }
 #toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 40px); opacity: 0;
   background: #323232; color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 14px; transition: .25s; z-index: 30; max-width: 90vw; text-align: center; }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ── Latin alphabet: Noto Serif, one size step smaller than Kurdish-alphabet text (desktop: 12 pt vs 13 pt),
+      with its own size setting (--lscale). Font names are always quoted. Kurdish-alphabet text keeps Vazirmatn. */
+@font-face { font-family: "Noto Serif"; src: url(fonts/NotoSerif-Regular.ttf) format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Noto Serif"; src: url(fonts/NotoSerif-Bold.ttf) format('truetype'); font-weight: 700; font-display: swap; }
+:root { --lscale: 1; }
+.lat { font-family: "Noto Serif", Georgia, serif; }
+.pt.lat { font-size: calc(15px * var(--lscale)); }
+.pt.big.lat { font-size: calc(16.5px * var(--lscale)); }
+.pt.huge.lat { font-size: calc(19.5px * var(--lscale)); }
+.entry.rep .pt.lat, .entry.h2 .pt.lat { font-size: calc(15.5px * var(--lscale)); }
+.entry.h1 .pt.lat { font-size: calc(17.5px * var(--lscale)); }
+.where.lat { font-size: 12px; }
+.titlebar h1.lat { font-size: 16px; }
+
+/* ── the Av | ئاو switch in the main screen's title bar */
+.abc { display: inline-flex; flex-shrink: 0; border: 1px solid rgba(255,255,255,.55); border-radius: 15px; overflow: hidden; margin: 0 4px; }
+.abc button { padding: 3px 9px; font-size: 14px; line-height: 1.4; color: var(--bar-text); opacity: .8; }
+.abc button.on { background: var(--bar-text); color: var(--bar); opacity: 1; font-weight: 700; }
+.abc button.lat { font-size: 14.5px; }
+
+/* ── favourites: the filled star that removes a proverb, and the "Undo" bar */
+.row { position: relative; }
+.unfav { position: absolute; top: 8px; inset-inline-end: 6px; width: 36px; height: 36px; color: var(--link);
+  display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+.unfav:active { background: rgba(127,127,127,.15); }
+#undo { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom));
+  background: #323232; color: #fff; border-radius: 22px; padding: 6px 8px 6px 18px; display: flex; align-items: center;
+  gap: 12px; z-index: 31; max-width: 92vw; font-size: 14px; }
+#undo button { color: #81C784; font-weight: 700; padding: 6px 10px; }
+
+/* ── search: "Exact" toggle (outlined when off, filled when on) */
+.searchbox .qx { flex-shrink: 0; height: 30px; padding: 0 10px; border-radius: 15px; border: 1px solid var(--link);
+  color: var(--link); font-size: 13px; }
+.searchbox .qx.on { background: var(--link); color: var(--surface); font-weight: 700; }
