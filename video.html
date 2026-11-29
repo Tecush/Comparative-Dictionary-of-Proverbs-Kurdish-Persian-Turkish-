@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video guide · Comparative Dictionary of Proverbs</title>
+<meta name="description" content="How to download, install, register and use the Comparative Dictionary of Proverbs (Kurdish · Persian · Turkish) on Android.">
+<link rel="icon" href="favicon.ico">
+<style>
+  :root { --bg: hsl(44 36% 96%); --card: hsl(40 30% 98%); --fg: hsl(0 0% 10%); --muted: hsl(0 0% 38%);
+          --border: hsl(40 18% 84%); --primary: hsl(221 42% 28%); --on-primary: #fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: hsl(222 20% 10%); --card: hsl(222 18% 14%); --fg: hsl(40 20% 92%); --muted: hsl(40 8% 68%);
+            --border: hsl(222 12% 26%); --primary: hsl(221 55% 72%); --on-primary: hsl(222 30% 12%); }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.6;
+         font-family: Inter, "Segoe UI", system-ui, sans-serif; }
+  body[dir="rtl"] { font-family: Vazirmatn, "Noto Naskh Arabic", Tahoma, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 20px 48px; }
+  .back { display: inline-block; color: var(--primary); text-decoration: none; font-size: 15px; margin-bottom: 18px; }
+  .back:hover { text-decoration: underline; }
+  h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(30px, 6vw, 44px); margin: 0 0 8px; line-height: 1.15; }
+  body[dir="rtl"] h1 { font-family: inherit; font-weight: 700; font-size: clamp(24px, 5vw, 34px); }
+  .sub { color: var(--muted); margin: 0 0 24px; max-width: 46em; }
+  .player { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 16px; overflow: hidden;
+            border: 1px solid var(--border); }
+  .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 32px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 11px 22px; font-size: 14px;
+         text-decoration: none; border: 1px solid var(--primary); color: var(--primary); }
+  .btn.solid { background: var(--primary); color: var(--on-primary); }
+  .btn:hover { filter: brightness(1.1); }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; }
+  h2 { font-size: 18px; margin: 0 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; columns: 2 240px; column-gap: 28px; }
+  li { break-inside: avoid; }
+  li button { all: unset; cursor: pointer; display: flex; gap: 12px; width: 100%; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  li button:hover .t, li button:focus-visible .t { text-decoration: underline; }
+  li button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .time { font-variant-numeric: tabular-nums; color: var(--primary); min-width: 3.2em; direction: ltr; text-align: start; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" id="back" href="./download"></a>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="player"><iframe id="yt" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <div class="actions">
+    <a class="btn solid" id="watch" target="_blank" rel="noopener"></a>
+    <a class="btn" id="zenodo" target="_blank" rel="noopener" hidden></a>
+  </div>
+  <section><h2 id="chapTitle"></h2><ol id="chapters"></ol></section>
+</main>
+<script>
+  // ── settings ──────────────────────────────────────────────────────────────
+  var VIDEO = 'PFBUyl674Rw';
+  var ZENODO = '';   // ← put the Zenodo record link here (e.g. https://doi.org/10.5281/zenodo.1234567); the button appears by itself
+
+  var L = { en: 0, ckb: 1, kmr: 2, fa: 3, tr: 4 };
+  var T = {
+    title: ['Video guide for Android', 'ڤیدیۆی ڕێنمایی بۆ ئەندرۆید', 'Vîdyoya rêberiyê ji bo Android', 'ویدیوی راهنما برای اندروید', 'Android için video rehberi'],
+    sub: ['Download, install, register and use the app. Narrated in Sorani, with Persian, English and Kurdish (Latin) subtitles: press CC in the player.',
+          'دابەزاندن، دامەزراندن، تۆمارکردن و بەکارهێنانی ئەپەکە. بە دەنگی سۆرانی، لەگەڵ ژێرنووسی فارسی، ئینگلیزی و کوردیی لاتینی: لە ڤیدیۆکەدا CC دابگرە.',
+          'Daxistin, sazkirin, tomarkirin û bikaranîna sepanê. Bi dengê soranî, bi binnivîsên farisî, îngilîzî û kurdî (latînî): di vîdyoyê de CC bitikîne.',
+          'دانلود، نصب، ثبت‌نام و استفاده از برنامه. با گفتار سورانی و زیرنویس فارسی، انگلیسی و کردی (لاتین): در ویدیو روی CC بزنید.',
+          'Uygulamayı indirme, kurma, kayıt ve kullanım. Soranice anlatım; Farsça, İngilizce ve Kürtçe (Latin) altyazılar: oynatıcıda CC\'ye basın.'],
+    back: ['Back to Download', 'گەڕانەوە بۆ داگرتن', 'Vegere daxistinê', 'بازگشت به دانلود', 'İndirmeye dön'],
+    watch: ['Watch on YouTube', 'لە یوتیوب سەیری بکە', 'Li YouTubeê temaşe bike', 'تماشا در یوتیوب', 'YouTube\'da izle'],
+    zenodo: ['All files and citation (Zenodo)', 'هەموو فایلەکان و ئاماژەپێدان (Zenodo)', 'Hemû pel û jêgirtin (Zenodo)', 'همهٔ فایل‌ها و استناد (Zenodo)', 'Tüm dosyalar ve atıf (Zenodo)'],
+    chapters: ['Chapters', 'بەشەکان', 'Beş', 'بخش‌ها', 'Bölümler']
+  };
+  var CH = [
+    [0,   'About the dictionary', 'دەربارەی فەرهەنگەکە', 'Derbarê ferhengê', 'دربارهٔ فرهنگ', 'Sözlük hakkında'],
+    [42,  'Getting started', 'سەرەتا', 'Destpêk', 'شروع', 'Başlarken'],
+    [55,  'Download', 'دابەزاندن', 'Daxistin', 'دانلود', 'İndirme'],
+    [82,  'Installation', 'دامەزراندن', 'Sazkirin', 'نصب', 'Kurulum'],
+    [116, 'Registration', 'تۆمارکردن', 'Tomarkirin', 'ثبت‌نام', 'Kayıt'],
+    [181, 'Latin or Kurdish letters', 'لاتینی یان کوردی', 'Latînî an kurdî', 'لاتین یا کردی', 'Latin ya da Kürt alfabesi'],
+    [199, 'Search', 'گەڕان', 'Lêgerîn', 'جست‌وجو', 'Arama'],
+    [241, 'Menu and Settings', 'مێنیو و ڕێکخستنەکان', 'Menû û mîheng', 'منو و تنظیمات', 'Menü ve Ayarlar'],
+    [266, 'Letters', 'پیتەکان', 'Tîp', 'حروف', 'Harfler'],
+    [281, 'Collections', 'کۆکراوەکان', 'Berhevok', 'مجموعه‌ها', 'Koleksiyonlar'],
+    [292, 'References', 'ئاماژەکان', 'Referans', 'ارجاع‌ها', 'Göndermeler'],
+    [317, 'Favourites and sharing', 'دڵخوازەکان و هاوبەشکردن', 'Bijare û parvekirin', 'علاقه‌مندی‌ها و اشتراک‌گذاری', 'Favoriler ve paylaşma'],
+    [350, 'Suggest a correction', 'پێشنیاری ڕاستکردنەوە', 'Pêşniyara rastkirinê', 'پیشنهاد اصلاح', 'Düzeltme önerisi'],
+    [374, 'Dialects', 'شێوەزارەکان', 'Zarava', 'گویش‌ها', 'Lehçeler'],
+    [390, 'Proverb of the day', 'پەندی ئەمڕۆ', 'Gotina pêşiyan a rojê', 'ضرب‌المثل امروز', 'Günün atasözü']
+  ];
+
+  var lang = 'en';
+  try { lang = localStorage.getItem('cdp-lang') || 'en'; } catch (e) {}
+  var m = /[?&]lang=(en|ckb|kmr|fa|tr)\b/.exec(location.search); if (m) lang = m[1];
+  if (!(lang in L)) lang = 'en';
+  var i = L[lang], rtl = lang === 'ckb' || lang === 'fa';
+  document.documentElement.lang = lang;
+  document.body.dir = rtl ? 'rtl' : 'ltr';
+  // subtitles on, in the closest language: Persian for Sorani/Persian, Kurdish for Kurmanji, else English
+  var cc = { en: 'en', ckb: 'fa', kmr: 'ku', fa: 'fa', tr: 'en' }[lang];
+
+  function src(start, play) {
+    return 'https://www.youtube-nocookie.com/embed/' + VIDEO + '?rel=0&cc_load_policy=1&cc_lang_pref=' + cc +
+      '&hl=' + (lang === 'kmr' || lang === 'ckb' ? 'ku' : lang) + (start ? '&start=' + start : '') + (play ? '&autoplay=1' : '');
+  }
+  function $(id) { return document.getElementById(id); }
+  function fmt(s) { return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+
+  $('title').textContent = T.title[i];
+  $('sub').textContent = T.sub[i];
+  $('back').textContent = (rtl ? '→ ' : '← ') + T.back[i];
+  $('watch').textContent = '▶ ' + T.watch[i];
+  $('watch').href = 'https://www.youtube.com/watch?v=' + VIDEO;
+  $('chapTitle').textContent = T.chapters[i];
+  $('yt').src = src(0, false);
+  if (ZENODO) { $('zenodo').hidden = false; $('zenodo').textContent = T.zenodo[i]; $('zenodo').href = ZENODO; }
+
+  CH.forEach(function (c) {
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.innerHTML = '<span class="time"></span><span class="t"></span>';
+    b.firstChild.textContent = fmt(c[0]);
+    b.lastChild.textContent = c[1 + i];
+    b.onclick = function () { $('yt').src = src(c[0], true); $('yt').scrollIntoView({behavior: 'smooth', block: 'center'}); };
+    li.appendChild(b); $('chapters').appendChild(li);
+  });
+</script>
+</body>
+</html>
