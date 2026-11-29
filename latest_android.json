@@ -12,14 +12,14 @@
     }
   },
   "app": {
-    "version_code": 5,
-    "version_name": "2.2.0",
-    "released": "2026-10-16",
-    "apk_url": "https://github.com/Tecush/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/releases/download/KP-v2.2.0/KurdishProverbs-v2.2.0.apk",
-    "apk_size": 2216282,
-    "apk_sha256": "cfe9747acf3318131cb95d1fdcc2e4bfbf2d387259191c4bc25d2a9cbb6b06bc",
+    "version_code": 6,
+    "version_name": "3.0.0",
+    "released": "2026-11-29",
+    "apk_url": "https://github.com/Tecush/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/releases/download/KP-v3.0.0/KurdishProverbs-v3.0.0.apk",
+    "apk_size": 39658028,
+    "apk_sha256": "92a55d0d435b8f6932d7f30b6a39a0e6892a17beb3d898f42b4295d671cf5fb3",
     "notes": {
-      "en": "Corrected dialect names: Kurmanji Rojava û Bakur, Leki, Gerrusî, Xorasan. Dictionary updates now install automatically. Registration with Telegram."
+      "en": "New: Latin alphabet - every proverb now in Kurdish and Latin letters (switch Av / Kurdish at the top). The dictionary comes with the app. Registration with Telegram first. Separate text sizes for Latin and Kurdish."
     }
   }
 }
