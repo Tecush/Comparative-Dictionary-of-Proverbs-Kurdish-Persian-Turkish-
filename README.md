@@ -1,10 +1,10 @@
 <div align="center">
 
-<img alt="Comparative Dictionary of Proverbs" width="820" src=https://github.com/Tecush/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/blob/main/splash.webp>
+<img alt="Comparative Dictionary of Proverbs" width="820" src="splash.webp">
 
 <br><br>
 
-<img alt="App icon" width="96" src=https://github.com/Tecush/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/blob/main/icon.png>
+<img alt="App icon" width="96" src="icon.png">
 
 # 📜 A Comparative Dictionary of Ancestral Proverbs 📜
 ### *Wise Sayings and Layered Meanings — Kurdish Dialects alongside Persian and Turkish*
@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/Desktop-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows">
   <img src="https://img.shields.io/badge/Mobile-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android">
   <img src="https://img.shields.io/badge/Mobile-iPhone%20%26%20iPad-000000?style=for-the-badge&logo=apple&logoColor=white" alt="iPhone and iPad">
-  <img src="https://img.shields.io/badge/Language-Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Alphabets-Kurdish%20%2B%20Latin-6A1B9A?style=for-the-badge" alt="Kurdish and Latin alphabets">
 </p>
 
 <p align="center">
@@ -24,6 +24,9 @@
   </a>
   <a href="https://github.com/Tecush/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/releases">
     <img src="https://img.shields.io/github/downloads/Tecush/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/total?style=for-the-badge&label=Downloads&color=blue" alt="Downloads">
+  </a>
+  <a href="https://www.youtube.com/watch?v=PFBUyl674Rw">
+    <img src="https://img.shields.io/badge/Video%20guide-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Video guide on YouTube">
   </a>
 </p>
 
@@ -42,7 +45,8 @@
 
 ## 🏛️ Table of Contents
 - [📥 Download](#-download)
-- [🆕 What's New in Version 2](#-whats-new-in-version-2)
+- [🎬 Video Guide](#-video-guide)
+- [🆕 What's New in Version 3](#-whats-new-in-version-3)
 - [✨ About the Project](#-about-the-project)
 - [📖 1. What Are Ancestral Proverbs?](#-1-what-are-ancestral-proverbs)
 - [🌍 2. Comparative Study Across Dialects](#-2-comparative-study-of-proverbs-across-dialects)
@@ -52,15 +56,16 @@
 - [🧱 Tech Stack](#-tech-stack)
 - [📄 License](#-license)
 - [🤝 Credits & Acknowledgments](#-credits--acknowledgments)
+- [🗂️ Earlier Versions](#️-earlier-versions)
 
 ---
 
 ## 📥 Download
 
-**Current release: [KP-v2.2.0](https://github.com/Tecush/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/releases/latest)** — for Windows, Android, and iPhone & iPad.
+**Current release: [KP-v3.0.0](https://github.com/Tecush/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/releases/latest)** — for Windows, Android, and iPhone & iPad.
 
 <p align="center">
-  <b>31,116</b> collections &nbsp;•&nbsp; <b>120,206</b> proverbs &nbsp;•&nbsp; Kurdish dialects alongside <b>Persian</b> and <b>Turkish</b>
+  <b>31,116</b> collections &nbsp;•&nbsp; <b>120,752</b> proverbs &nbsp;•&nbsp; in the <b>Kurdish</b> and the <b>Latin</b> alphabet &nbsp;•&nbsp; Kurdish dialects alongside <b>Persian</b> and <b>Turkish</b>
 </p>
 
 <p align="center">
@@ -69,45 +74,49 @@
 
 | Platform | Download | Requirements |
 | :--- | :--- | :--- |
-| 🖥️ **Windows** | [**KurdishProverbs_Setup_v2.2.0.exe**](https://github.com/Tecush/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/releases/download/KP-v2.2.0/KurdishProverbs_Setup_v2.2.0.exe) | Windows 10 or later, 64-bit |
-| 📱 **Android** | [**KurdishProverbs-v2.2.0.apk**](https://github.com/Tecush/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/releases/download/KP-v2.2.0/KurdishProverbs-v2.2.0.apk) | Android 8.0 or later |
+| 🖥️ **Windows** | [**KurdishProverbs_Setup_v3.0.0.exe**](https://github.com/Tecush/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/releases/download/KP-v3.0.0/KurdishProverbs_Setup_v3.0.0.exe) | Windows 10 or later, 64-bit |
+| 📱 **Android** | [**KurdishProverbs-v3.0.0.apk**](https://github.com/Tecush/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/releases/download/KP-v3.0.0/KurdishProverbs-v3.0.0.apk) (38 MB, dictionary included) | Android 8.0 or later |
 | 🍏 **iPhone & iPad** | [**Open the web app in Safari**](https://tecush.github.io/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/app/) and add it to your Home Screen | iOS 16.4 or later |
 
 > All releases, including earlier versions, are listed on the
 > **[Releases page](https://github.com/Tecush/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/releases)**, and on the **[project website](https://tecush.github.io/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/download)**.
 >
-> A one-time registration with your name and email is required when you first
-> open the application.
->
-> **Upgrading from Android 1.0?** Please uninstall the old app first, then install 2.0.1.
-> This is needed only once — from now on the app updates itself.
+> A one-time registration is required when you first open the application — on the phone with
+> **Telegram** (two taps) or with your email address.
 
 ---
 
-## 🆕 What's New in Version 2
+## 🎬 Video Guide
 
-### The dictionary
-* **More than 4,500 new proverbs**, most of them in **Leki, Lori and Kermanshahi**.
-* **The Leki dialect has been added:** Leki and Lori proverbs are now brought together under **Leki/Lory (لەکی/لوڕی)**.
-* **Corrected dialect names (2.0.1):** Kurmanji Rojava û Bakur (کرمانجی ڕۆژئاوا و باکوور), Leki/Lory, Gerrusî, Xorasan.
+How to download, install, register and use the Android app — narrated in Sorani, with **Persian, English and Kurdish (Latin)** subtitles (press **CC** in the player) and chapters for every step.
 
-### Windows
-* **Update check** — the program tells you when a new version is available.
-* **Version information** and an **About** page with the author's introduction in five languages.
-* **Refreshed interface** and improved dark theme, a rebuilt **Statistics** panel, more readable dialect colours and more reliable navigation between references.
-* **One-time registration** with email confirmation.
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=PFBUyl674Rw">
+    <img alt="Video guide: download, install, register and use the app" width="640" src="https://img.youtube.com/vi/PFBUyl674Rw/maxresdefault.jpg">
+  </a>
+  <br>
+  <i>▶ <a href="https://www.youtube.com/watch?v=PFBUyl674Rw">Watch on YouTube</a> &nbsp;·&nbsp; <a href="https://tecush.github.io/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/video.html">Watch on the project website</a></i>
+</p>
 
-### Android — rebuilt from the ground up
-* **Much smaller app (about 2 MB).** The dictionary (about 16 MB) is downloaded once and then works completely **offline**.
-* **Automatic updates:** new dictionary versions install by themselves; new app versions are offered with one tap.
-* **Five interface languages** with right-to-left layout for Sorani and Persian.
-* **Smarter search** that tolerates common spelling differences (ي/ی, ك/ک, ه‌/ە, Turkish letters typed without ç/ş/ğ) and suggests similar spellings.
-* **Proverb of the day**, random proverb, **favourites**, copy & share, dialect filter, statistics per dialect, **dark mode** and adjustable text size.
-* A built-in **Kurdish font**, so letters such as ڵ ڕ ێ ۆ display correctly on every phone.
+---
 
-### iPhone & iPad — new
-* The dictionary as a **web app**: add it to the Home Screen in three taps, then it opens like an app, **works offline** and **updates itself**.
-* The same features and design as the Android app.
+## 🆕 What's New in Version 3
+
+### 🔤 Two alphabets: Kurdish and Latin (all platforms)
+* The whole dictionary now exists in **two alphabets**: every Kurdish proverb in the **Kurdish (Arabic) alphabet** and in **Latin letters**.
+* Switch at any time with **Av | ئاو** at the top; the app remembers your choice.
+* In Latin mode, proverbs are ordered by the Latin Kurdish alphabet: **A B C Ç D E Ê … H Ḧ … Z**.
+* When you switch, an open collection stays open and shows the same collection in the other alphabet.
+* Persian, Turkish and Leki lines always stay right-to-left, as they should be.
+
+### 📱 Android, iPhone & iPad
+* **The dictionary comes with the app (Android)** — no separate download, works offline from the first start. Later dictionary improvements still arrive automatically.
+* **Separate text sizes** for Latin and Kurdish proverbs, with an easy-to-read font for Latin letters.
+* **Exact search** — turn on *Exact* next to the search box to find only the whole word (*kurd* finds "Kurd", not "Kurdî") or an exact phrase.
+* **Favourites** — remove a proverb with one tap on its ★, with *Undo*. Favourites are kept separately for each alphabet.
+* **Proverbs coloured by dialect** by default.
+* **Registration with Telegram first** — tap *Open Telegram*, then *Start*. Email is still available.
+* **Dark mode:** buttons in dialogs are now clearly readable.
 
 ---
 
@@ -184,29 +193,33 @@ To ensure this 48-year labor of love reaches the modern generation, the physical
 
 | Platform | Description |
 | :--- | :--- |
-| 🖥️ **Windows Desktop App** | A robust, offline-capable desktop application containing the **full dictionary database**. Features advanced search, filtering, and a beautiful UI for deep research. *(Currently Windows only; macOS & Linux support is planned for the future).* |
-| 📱 **Android App** | A lightweight native application (about 2 MB). It downloads the dictionary once as an **encrypted file** that only the app can open, then works fully offline, and keeps itself and the dictionary up to date. |
+| 🖥️ **Windows Desktop App** | A robust, offline-capable desktop application containing the **full dictionary database** in both alphabets. Features advanced search, filtering, and a beautiful UI for deep research. *(Currently Windows only; macOS & Linux support is planned for the future).* |
+| 📱 **Android App** | A native application with the dictionary **built in** as an **encrypted file** that only the app can open. Works fully offline from the first start, and keeps itself and the dictionary up to date. |
 | 🍏 **iPhone & iPad Web App** | The dictionary for Apple devices, installed from Safari to the Home Screen. Same features as the Android app, works offline and updates itself. |
-| 🌐 **Official Project Website** | The central hub: it introduces the project and the author, provides direct download links for every platform (always pointing to the newest version automatically), and offers contact information for the author and developer. |
+| 🌐 **Official Project Website** | The central hub: it introduces the project and the author, provides direct download links for every platform (always pointing to the newest version automatically), the video guide, and contact information for the author and developer. |
 
 ### ✨ Features of the Desktop Application
+* **Two alphabets** — every Kurdish proverb in the Kurdish and the Latin alphabet, switchable at any time
 * **Full-text and fuzzy search** across the entire collection
 * **Browse by collection**, with synonyms, cross-references and translations
-* **Filter by dialect** — nine Kurdish dialects, each distinguished by color
+* **Filter by dialect** — nine dialects, each distinguished by color
 * **Five interface languages** — English, Sorani, Kurmanji, Persian and Turkish, with full right-to-left support
 * **On-screen Kurdish keyboard** for Sorani, Kurmanji and Hawrami
 * **Eight display themes**, from light to high contrast
 * **Statistics** for any collection, any proverb, or the collection as a whole
+* **Suggest a correction** for any proverb, sent directly to the editors
 * **Automatic update check** for new versions
 * **Works entirely offline** once installed
 
 ### ✨ Features of the Mobile Apps (Android, iPhone & iPad)
-* **Fast offline search** with tolerance for spelling differences, and "similar spelling" suggestions
+* **Two alphabets** — switch between Latin and Kurdish letters with **Av | ئاو**
+* **Fast offline search** with tolerance for spelling differences, "similar spelling" suggestions, and an **Exact** mode for whole words and phrases
 * **Browse by collection** with synonyms and references — tap a reference to jump straight to its target
 * **Dialect filter** and dialect colours, identical to the desktop application
-* **Proverb of the day**, random proverb and **favourites**
+* **Proverb of the day**, random proverb and **favourites** (one list per alphabet)
 * **Copy and share** any proverb or a whole collection
-* **Five interface languages**, **dark mode** and adjustable text size
+* **Suggest a correction** for any proverb — press and hold it
+* **Five interface languages**, **dark mode** and separate text sizes for Latin and Kurdish
 * **Automatic updates** of the app and the dictionary
 
 ---
@@ -216,9 +229,9 @@ To ensure this 48-year labor of love reaches the modern generation, the physical
 ### 🖥️ Desktop — Windows
 
 <p align="center">
-  <i><img alt="Comparative Dictionary of Proverbs" width="820" src=https://github.com/Tecush/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/blob/main/desktop.webp>
+  <img alt="The desktop application" width="820" src="desktop.webp">
   <br>
-  <i>"The desktop application: search results, collection view, dialect coloring and the statistics panel"</i>
+  <i>The desktop application: search results, collection view, dialect coloring and the statistics panel</i>
 </p>
 
 <p align="center">
@@ -229,7 +242,7 @@ To ensure this 48-year labor of love reaches the modern generation, the physical
 ### 📱 Android — Phone and Tablet
 
 <p align="center">
-  <img alt="The Android application on a phone and on a tablet" width="600" src=https://github.com/Tecush/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/blob/main/mobile-tablet.webp>
+  <img alt="The Android application on a phone and on a tablet" width="600" src="mobile-tablet.webp">
 </p>
 
 <p align="center">
@@ -240,13 +253,15 @@ To ensure this 48-year labor of love reaches the modern generation, the physical
 
 ## 🛠️ Installation
 
+> 🎬 **Prefer watching?** The [video guide](#-video-guide) shows every step on a real phone.
+
 ### 🖥️ Desktop Application (Windows)
 *The desktop application contains the complete dictionary and runs fully offline.*
 
 1. Download the **Windows installer** (`KurdishProverbs_Setup_vX.Y.Z.exe`) from the **[Download table](#-download)** or the **[project website](https://tecush.github.io/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/download)**.
 2. Run the installer and follow the on-screen instructions.
 3. Launch the application from your desktop shortcut.
-4. On first launch, register with your name and email. An activation code is sent to you by email; enter it to begin.
+4. On first launch, register once. An activation code is sent to you; enter it to begin.
 
 > **Windows SmartScreen** may warn that the publisher is unknown. The installer is not yet code-signed. Choose **More info → Run anyway** to continue.
 >
@@ -254,25 +269,28 @@ To ensure this 48-year labor of love reaches the modern generation, the physical
 
 ### 📱 Android Application
 
-1. Download the **`.apk` file** from the **[Download table](#-download)** or the **[project website](https://tecush.github.io/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/download)**.
-2. When your browser asks, allow installation from this source. On most devices this is **Settings → Apps → Special access → Install unknown apps**.
-3. Open the downloaded `.apk` file and tap **Install**.
-4. Open the app, register once with your name and email, and let it download the dictionary (about 16 MB — Wi-Fi recommended).
+1. Download the **`.apk` file** from the **[Download table](#-download)** or the **[project website](https://tecush.github.io/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/download)**. It already contains the dictionary (about 38 MB — Wi-Fi recommended).
+2. Open the downloaded file. When Android asks, **allow installation from this source**, go back and tap **Install**.
+3. Android may warn about apps from outside the Play Store. Choose **More details → Install anyway** — the warning appears for every app that is not in the Play Store.
+4. Open the app and register once: tap **Open Telegram**, then **Start** in Telegram, and come back. (No Telegram? Choose **Use email instead**.)
 
-> **Had version 1.0?** Uninstall it first — version 2 was rebuilt from scratch and cannot install over it.
+> **Still not installing?** On newer Samsung phones, turn off **Auto Blocker** (Settings → Security and privacy) while installing.
+> If an older version of the app is installed and the new one refuses to install over it, uninstall the old one first.
+>
+> **Had version 1.0?** Uninstall it first — later versions were rebuilt from scratch and cannot install over it.
 > After that, new versions are offered inside the app and the dictionary updates itself.
 
 ### 🍏 iPhone & iPad
 
 1. Open **[https://tecush.github.io/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/app/](https://tecush.github.io/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/app/)** in **Safari**.
 2. Tap the **Share** button, then **Add to Home Screen**, then **Add**. (The page shows an arrow and these steps in your language.)
-3. Open the dictionary from your Home Screen, register once, and it downloads the dictionary (about 16 MB).
+3. Open the dictionary from your Home Screen, register once, and it downloads the dictionary (about 35 MB — Wi-Fi recommended).
 
 > If the link opened inside Telegram, Instagram or WhatsApp, choose **Open in Safari** first — installing only works from Safari.
 
 ### 🌐 Official Project Website
 
-To learn more about the book, download the applications, or get in touch:
+To learn more about the book, download the applications, watch the video guide, or get in touch:
 
 **[https://tecush.github.io/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/](https://tecush.github.io/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/)**
 
@@ -282,11 +300,11 @@ There you will find detailed introductions, direct download portals, and contact
 
 ## 🧱 Tech Stack
 
-* **🐍 Desktop (Windows):** Python with PySide6 (Qt 6), packaged with PyInstaller and Inno Setup. SQLite with FTS5 full-text indexing for fast, offline querying of the complete dictionary.
-* **📱 Mobile (Android):** Native Java app (Android SDK, Material Components), SQLite with FTS4 full-text search, bundled Vazirmatn font; targets Android 16 and runs on Android 8.0 and later.
+* **🐍 Desktop (Windows):** Python with PySide6 (Qt 6), packaged with PyInstaller and Inno Setup. SQLite with FTS5 full-text indexing for fast, offline querying of the complete dictionary in both alphabets.
+* **📱 Mobile (Android):** Native Java app (Android SDK, Material Components), SQLite with FTS4 full-text search, bundled Vazirmatn (Kurdish alphabet) and Noto Serif (Latin) fonts; targets Android 16 and runs on Android 8.0 and later.
 * **🍏 Mobile (iPhone & iPad):** Installable web app (PWA) in plain JavaScript, with SQLite compiled to WebAssembly (sql.js) and a service worker for offline use.
 * **🌐 Website:** A single-page site hosted on GitHub Pages; it reads the same update files as the apps, so versions and download links update automatically.
-* **🗄️ Data Architecture:** Custom structured database designed to handle complex cross-referencing between Kurdish dialects, Persian, and Turkish. The mobile edition is built from the desktop database by a release tool and distributed **encrypted**, so it can only be opened by the apps.
+* **🗄️ Data Architecture:** Custom structured database designed to handle complex cross-referencing between Kurdish dialects, Persian, and Turkish, with a Kurdish-alphabet and a Latin edition side by side. The mobile edition is built from the desktop database by a release tool and distributed **encrypted**, so it can only be opened by the apps.
 
 ---
 
@@ -301,7 +319,7 @@ The proverb collection is a work of original compilation and is protected as suc
 Full terms are shown during installation and are available in [LICENSE.txt](LICENSE.txt).
 
 **To cite this work:**
-> Mohammadi, Khalil. *A Comparative Dictionary of Ancestral Proverbs, Wise Sayings and Layered Meanings — Kurdish Dialects alongside Persian and Turkish.* Digital edition by Tecush Mohammadi, 2026.
+> Mohammadi, Khalil. *A Comparative Dictionary of Ancestral Proverbs, Wise Sayings and Layered Meanings — Kurdish Dialects alongside Persian and Turkish.* Digital edition by Tecush Mohammadi, version 3.0.0, 2026.
 
 ---
 
@@ -320,6 +338,38 @@ This project is a collaboration spanning generations, combining lifelong academi
 ### 🏛️ Publisher of the First Edition
 **Research Institute of the University of Kurdistan**
 > *For publishing "Zardey Demkel" in two volumes (2,800 pages) in 2015.*
+
+---
+
+## 🗂️ Earlier Versions
+
+<details>
+<summary><b>What was new in version 2</b></summary>
+
+### The dictionary
+* **More than 4,500 new proverbs**, most of them in **Leki, Lori and Kermanshahi**.
+* **The Leki dialect has been added:** Leki and Lori proverbs are now brought together under **Leki/Lory (لەکی/لوڕی)**.
+* **Corrected dialect names (2.0.1):** Kurmanji Rojava û Bakur (کرمانجی ڕۆژئاوا و باکوور), Leki/Lory, Gerrusî, Xorasan.
+
+### Windows
+* **Update check**, **version information** and an **About** page with the author's introduction in five languages.
+* **Refreshed interface** and improved dark theme, a rebuilt **Statistics** panel, more readable dialect colours and more reliable navigation between references.
+* **One-time registration** with confirmation code.
+
+### Android — rebuilt from the ground up
+* A small app whose dictionary works completely **offline**, with **automatic updates** of the app and the dictionary.
+* **Five interface languages** with right-to-left layout for Sorani and Persian.
+* **Smarter search** that tolerates common spelling differences (ي/ی, ك/ک, ه‌/ە, Turkish letters typed without ç/ş/ğ) and suggests similar spellings.
+* **Proverb of the day**, random proverb, **favourites**, copy & share, dialect filter, statistics per dialect, **dark mode** and adjustable text size.
+* A built-in **Kurdish font**, so letters such as ڵ ڕ ێ ۆ display correctly on every phone.
+
+### iPhone & iPad — new
+* The dictionary as a **web app**: add it to the Home Screen in three taps, then it opens like an app, **works offline** and **updates itself**.
+
+### 2.1 and 2.2
+* Registration with **Telegram**, **Suggest a correction** for any proverb, and hiding the **proverb of the day**.
+
+</details>
 
 ---
 

@@ -1,0 +1,52 @@
+Comparative Dictionary of Proverbs (Kurdish-Persian-Turkish)
+Copyright (c) 2026 Tecush Mohammadi. All rights reserved.
+
+TERMS OF USE
+
+1. Permission and scope
+   You may install and use this software and its accompanying proverb
+   collection for personal, educational and scholarly purposes, free of
+   charge.
+
+2. The collection
+   The proverb collection distributed with this software -- the texts, their
+   organisation into collections, the dialect attributions, the cross
+   references and the translations -- is a work of original compilation and
+   editorial judgement. It is protected as such, independently of the
+   software.
+
+   You may quote individual proverbs in scholarly work, teaching and
+   publications with attribution to this work and its author.
+
+   You may not extract, copy, republish or redistribute the collection in
+   whole or in substantial part, in any format, nor incorporate it into
+   another application, database, website or dataset, nor use it to train a
+   machine learning model, without prior written permission.
+
+3. The software
+   You may not redistribute modified copies of this software, nor remove or
+   alter the authorship, version or provenance information it contains, nor
+   present it as your own work.
+
+   You may not sell this software or charge for access to it.
+
+4. Reverse engineering
+   Except to the extent such a restriction is unenforceable under applicable
+   law, you may not decompile or disassemble this software in order to
+   produce a competing or derivative work.
+
+5. No warranty
+   This software is provided "as is", without warranty of any kind, express
+   or implied. The author is not liable for any claim, damages or other
+   liability arising from its use.
+
+6. Attribution
+   Where this work is cited, please credit:
+       Tecush Mohammadi, Comparative Dictionary of Proverbs
+       (Kurdish-Persian-Turkish)
+
+For permissions beyond this licence, contact the author.
+
+NOTE: This text is a starting point, not legal advice. If the collection
+matters to you commercially or academically, have a lawyer in your
+jurisdiction review it before you publish.
