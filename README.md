@@ -28,6 +28,9 @@
   <a href="https://www.youtube.com/watch?v=PFBUyl674Rw">
     <img src="https://img.shields.io/badge/Video%20guide-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Video guide on YouTube">
   </a>
+  <a href="https://doi.org/10.5281/zenodo.24649546">
+    <img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24649546.svg" alt="DOI 10.5281/zenodo.24649546" height="28">
+  </a>
 </p>
 
 <h3>
@@ -80,6 +83,9 @@
 
 > All releases, including earlier versions, are listed on the
 > **[Releases page](https://github.com/Tecush/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/releases)**, and on the **[project website](https://tecush.github.io/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/download)**.
+>
+> Every version is also archived permanently on **[Zenodo](https://doi.org/10.5281/zenodo.24649546)**
+> (DOI [`10.5281/zenodo.24649546`](https://doi.org/10.5281/zenodo.24649546) — always leads to the newest version).
 >
 > A one-time registration is required when you first open the application — on the phone with
 > **Telegram** (two taps) or with your email address.
@@ -319,7 +325,7 @@ The proverb collection is a work of original compilation and is protected as suc
 Full terms are shown during installation and are available in [LICENSE.txt](LICENSE.txt).
 
 **To cite this work:**
-> Mohammadi, Khalil. *A Comparative Dictionary of Ancestral Proverbs, Wise Sayings and Layered Meanings — Kurdish Dialects alongside Persian and Turkish.* Digital edition by Tecush Mohammadi, version 3.0.0, 2026.
+> Mohammadi, Khalil. *A Comparative Dictionary of Ancestral Proverbs, Wise Sayings and Layered Meanings — Kurdish Dialects alongside Persian and Turkish.* Digital edition by Tecush Mohammadi, version 3.0.0, 2026. Zenodo. https://doi.org/10.5281/zenodo.24649546
 
 ---
 
