@@ -1,18 +1,31 @@
-Comparative Dictionary of Proverbs (Kurdish-Persian-Turkish)
-Copyright (c) 2026 Tecush Mohammadi. All rights reserved.
+Comparative Dictionary of Proverbs (Kurdish - Persian - Turkish)
+
+The proverb collection: Copyright (c) 2015-2026 Khalil Mohammadi. All rights reserved.
+The software, the website and the video guide: Copyright (c) 2026 Tecush Mohammadi.
+All rights reserved.
 
 TERMS OF USE
 
-1. Permission and scope
-   You may install and use this software and its accompanying proverb
-   collection for personal, educational and scholarly purposes, free of
-   charge.
+1. Use
+   You may install and use the applications (Windows, Android, iPhone and
+   iPad) and the proverb collection they contain for personal, educational
+   and scholarly purposes, free of charge.
 
-2. The collection
-   The proverb collection distributed with this software -- the texts, their
-   organisation into collections, the dialect attributions, the cross
-   references and the translations -- is a work of original compilation and
-   editorial judgement. It is protected as such, independently of the
+2. Sharing
+   You are welcome to share unmodified copies of the applications and of the
+   video guide, and links to the project website, free of charge -- for
+   example with family, friends, students and colleagues.
+
+   The official sources are:
+       Project website:  https://tecush.github.io/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/
+       Releases:         https://github.com/Tecush/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-/releases
+       Archive (Zenodo): https://doi.org/10.5281/zenodo.24649546
+
+3. The collection
+   The proverb collection -- the texts in both alphabets, their organisation
+   into collections, the dialect attributions, the cross-references and the
+   translations -- is a work of original compilation and editorial judgement
+   by Khalil Mohammadi. It is protected as such, independently of the
    software.
 
    You may quote individual proverbs in scholarly work, teaching and
@@ -21,32 +34,33 @@ TERMS OF USE
    You may not extract, copy, republish or redistribute the collection in
    whole or in substantial part, in any format, nor incorporate it into
    another application, database, website or dataset, nor use it to train a
-   machine learning model, without prior written permission.
+   machine learning model, without prior written permission. This includes
+   extracting it by circumventing the encryption of the dictionary file.
 
-3. The software
-   You may not redistribute modified copies of this software, nor remove or
-   alter the authorship, version or provenance information it contains, nor
-   present it as your own work.
+4. The software
+   You may not distribute modified copies of the applications, nor remove or
+   alter the authorship, version or provenance information they contain, nor
+   present them as your own work.
 
-   You may not sell this software or charge for access to it.
+   You may not sell the applications, the collection or the video guide, nor
+   charge for access to them.
 
-4. Reverse engineering
+5. Reverse engineering
    Except to the extent such a restriction is unenforceable under applicable
-   law, you may not decompile or disassemble this software in order to
-   produce a competing or derivative work.
+   law, you may not decompile or disassemble the software in order to produce
+   a competing or derivative work.
 
-5. No warranty
-   This software is provided "as is", without warranty of any kind, express
-   or implied. The author is not liable for any claim, damages or other
-   liability arising from its use.
+6. No warranty
+   The software and the collection are provided "as is", without warranty of
+   any kind, express or implied. The authors are not liable for any claim,
+   damages or other liability arising from their use.
 
-6. Attribution
+7. Citation
    Where this work is cited, please credit:
-       Tecush Mohammadi, Comparative Dictionary of Proverbs
-       (Kurdish-Persian-Turkish)
+       Mohammadi, Khalil. A Comparative Dictionary of Ancestral Proverbs,
+       Wise Sayings and Layered Meanings -- Kurdish Dialects alongside
+       Persian and Turkish. Digital edition by Tecush Mohammadi, 2026.
+       Zenodo. https://doi.org/10.5281/zenodo.24649546
 
-For permissions beyond this licence, contact the author.
-
-NOTE: This text is a starting point, not legal advice. If the collection
-matters to you commercially or academically, have a lawyer in your
-jurisdiction review it before you publish.
+For permissions beyond these terms, please use the contact details on the
+project website.
